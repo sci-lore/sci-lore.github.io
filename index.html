@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciLore — a local-first knowledge base for researchers</title>
+<meta name="description" content="Papers, datasets, benchmarks, code, projects and ideas as one graph with Markdown notes. Built for people and AI agents alike.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a3e9d'/><circle cx='10' cy='11' r='3.2' fill='white'/><circle cx='22' cy='9' r='2.6' fill='white'/><circle cx='17' cy='22' r='3.6' fill='white'/><path d='M10 11 22 9M10 11l7 11M22 9l-5 13' stroke='white' stroke-width='1.6'/></svg>">
+<style>
+  :root {
+    --brand: #7a3e9d; --brand-soft: #f2eaf7; --ink: #1d1a22; --muted: #625a6b;
+    --bg: #fdfcfe; --card: #ffffff; --line: #e9e3ee; --code-bg: #1d1a22; --code-ink: #eee8f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --brand: #c79be6; --brand-soft: #2c2235; --ink: #f0ecf3; --muted: #a79fb0;
+            --bg: #141117; --card: #1c1820; --line: #2e2734; --code-bg: #0d0b0f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--brand); text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; color: var(--ink); }
+  .logo span { color: var(--brand); }
+  nav .links a { margin-left: 22px; color: var(--muted); font-size: .95rem; }
+
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--brand-soft);
+          color: var(--brand); font-size: .8rem; font-weight: 600; margin-bottom: 20px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 auto 32px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 11px 22px; border-radius: 10px; font-weight: 600; border: 1.5px solid var(--brand); }
+  .btn.primary { background: var(--brand); color: var(--bg); }
+  .btn:hover { text-decoration: none; opacity: .88; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 24px 0 56px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .card .ico { font-size: 1.4rem; margin-bottom: 8px; }
+
+  h2 { font-size: 1.4rem; letter-spacing: -.02em; margin: 0 0 16px; }
+  pre { background: var(--code-bg); color: var(--code-ink); padding: 20px 22px; border-radius: 14px;
+        overflow-x: auto; font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
+  pre .c { color: #9a8fa6; }
+  .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 56px 0; }
+  .repo { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; color: var(--ink); background: var(--card); }
+  .repo:hover { border-color: var(--brand); text-decoration: none; }
+  .repo b { color: var(--brand); font-family: ui-monospace, Menlo, monospace; font-size: .95rem; }
+  .repo span { display: block; color: var(--muted); font-size: .9rem; margin-top: 4px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .85rem;
+           display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 560px) { nav .links a:not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Sci<span>Lore</span></a>
+    <div class="links">
+      <a href="#start">Quick start</a>
+      <a href="#repos">Repositories</a>
+      <a href="https://github.com/sci-lore">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="pill">Open source · v0.1 proof of concept</div>
+    <h1>Your research, as <em>one graph</em>.<br>For you and your AI agents.</h1>
+    <p class="lead">SciLore is a local-first knowledge base: papers, datasets, benchmarks, code, projects, ideas, venues and people, connected by typed links and plain Markdown notes.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/sci-lore/scilore-core">Get started</a>
+      <a class="btn" href="https://github.com/sci-lore/scilore-mcp">Connect to Claude (MCP)</a>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="card"><div class="ico">🕸️</div><h3>Everything linked</h3>
+      <p>A paper knows which datasets it uses, which benchmarks it was evaluated on and which of your projects it belongs to.</p></div>
+    <div class="card"><div class="ico">🤖</div><h3>Agent-native</h3>
+      <p>An MCP server gives assistants 20 tools. What they add lands in your Inbox as <i>proposed</i>, and any change can be undone.</p></div>
+    <div class="card"><div class="ico">🏠</div><h3>Local-first</h3>
+      <p>One folder: SQLite, Markdown notes, PDFs. Sync it with git, open the notes in Obsidian, export BibTeX anytime.</p></div>
+  </section>
+
+  <section id="start">
+    <h2>Quick start</h2>
+<pre><span class="c"># install the core (PyPI release coming soon)</span>
+pip install "scilore @ git+https://github.com/sci-lore/scilore-core"
+
+scilore init ~/SciLore && export SCILORE_LIBRARY=~/SciLore
+scilore add https://arxiv.org/abs/2005.11401 -t rag   <span class="c"># arXiv, DOI or URL</span>
+scilore search "retrieval benchmark"
+scilore serve                                          <span class="c"># web UI on http://127.0.0.1:8765</span></pre>
+  </section>
+
+  <section class="repos" id="repos">
+    <a class="repo" href="https://github.com/sci-lore/scilore-core"><b>scilore-core</b><span>Python library, CLI and local HTTP API</span></a>
+    <a class="repo" href="https://github.com/sci-lore/scilore-mcp"><b>scilore-mcp</b><span>MCP server for Claude and other assistants</span></a>
+    <a class="repo" href="https://github.com/sci-lore/scilore-web"><b>scilore-web</b><span>Static web UI, no build step</span></a>
+  </section>
+
+  <footer>
+    <span>© 2026 SciLore contributors · MIT License</span>
+    <a href="https://github.com/sci-lore">github.com/sci-lore</a>
+  </footer>
+</div>
+</body>
+</html>
