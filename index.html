@@ -70,7 +70,7 @@
   </nav>
 
   <header class="hero">
-    <div class="pill">Open source · v0.1 proof of concept</div>
+    <div class="pill">Open source · v0.1 on PyPI</div>
     <h1>Your research, as <em>one graph</em>.<br>For you and your AI agents.</h1>
     <p class="lead">SciLore is a local-first knowledge base: papers, datasets, benchmarks, code, projects, ideas, venues and people, connected by typed links and plain Markdown notes.</p>
     <div class="btns">
@@ -90,13 +90,12 @@
 
   <section id="start">
     <h2>Quick start</h2>
-<pre><span class="c"># install the core (PyPI release coming soon)</span>
-pip install "scilore @ git+https://github.com/sci-lore/scilore-core"
+<pre>pip install scilore
 
 scilore init ~/SciLore && export SCILORE_LIBRARY=~/SciLore
 scilore add https://arxiv.org/abs/2005.11401 -t rag   <span class="c"># arXiv, DOI or URL</span>
 scilore search "retrieval benchmark"
-scilore serve                                          <span class="c"># web UI on http://127.0.0.1:8765</span></pre>
+scilore serve                                          <span class="c"># local API on http://127.0.0.1:8765</span></pre>
   </section>
 
   <section class="repos" id="repos">
