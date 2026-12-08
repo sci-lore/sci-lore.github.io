@@ -49,7 +49,14 @@
   pre .c { color: #9a8fa6; }
   .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 56px 0; }
   .repo { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; color: var(--ink); background: var(--card); }
-  .repo:hover { border-color: var(--brand); text-decoration: none; }
+  .repo:hover { border-color: var(--brand); }
+  .repo a:hover { text-decoration: none; }
+  .repo .pkg { display: inline-block; margin-top: 10px; padding: 2px 8px; border-radius: 6px; background: var(--brand-soft);
+               font: 12.5px ui-monospace, Menlo, monospace; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .steps h3 { font-size: .95rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+  .note { color: var(--muted); font-size: .92rem; margin: 16px 0 0; }
+  .note code, .card code { font: 13px ui-monospace, Menlo, monospace; background: var(--brand-soft); padding: 1px 5px; border-radius: 5px; color: var(--ink); }
   .repo b { color: var(--brand); font-family: ui-monospace, Menlo, monospace; font-size: .95rem; }
   .repo span { display: block; color: var(--muted); font-size: .9rem; margin-top: 4px; }
 
@@ -74,8 +81,8 @@
     <h1>Your research, as <em>one graph</em>.<br>For you and your AI agents.</h1>
     <p class="lead">SciLore is a local-first knowledge base: papers, datasets, benchmarks, code, projects, ideas, venues and people, connected by typed links and plain Markdown notes.</p>
     <div class="btns">
-      <a class="btn primary" href="https://github.com/sci-lore/scilore-core">Get started</a>
-      <a class="btn" href="https://github.com/sci-lore/scilore-mcp">Connect to Claude (MCP)</a>
+      <a class="btn primary" href="#start">pip install scilore</a>
+      <a class="btn" href="#start">Connect to Claude (MCP)</a>
     </div>
   </header>
 
@@ -90,18 +97,39 @@
 
   <section id="start">
     <h2>Quick start</h2>
+    <div class="steps">
+      <div>
+        <h3>1 · Your library</h3>
 <pre>pip install scilore
 
-scilore init ~/SciLore && export SCILORE_LIBRARY=~/SciLore
-scilore add https://arxiv.org/abs/2005.11401 -t rag   <span class="c"># arXiv, DOI or URL</span>
-scilore search "retrieval benchmark"
-scilore serve                                          <span class="c"># local API on http://127.0.0.1:8765</span></pre>
+scilore init ~/SciLore
+export SCILORE_LIBRARY=~/SciLore
+scilore add https://arxiv.org/abs/2005.11401 <span class="c"># arXiv, DOI or URL</span>
+scilore search "retrieval benchmark"</pre>
+      </div>
+      <div>
+        <h3>2 · Connect Claude (MCP)</h3>
+<pre><span class="c"># no install needed with uv:</span>
+claude mcp add scilore -- uvx scilore-mcp \
+  --library ~/SciLore --agent claude
+
+<span class="c"># or with pip:</span>
+pip install scilore-mcp
+claude mcp add scilore -- scilore-mcp \
+  --library ~/SciLore --agent claude</pre>
+      </div>
+    </div>
+    <p class="note">Want the web UI? <code>git clone https://github.com/sci-lore/scilore-web</code>, then
+      <code>scilore serve --web-dir scilore-web</code> and open <code>http://127.0.0.1:8765</code>.</p>
   </section>
 
   <section class="repos" id="repos">
-    <a class="repo" href="https://github.com/sci-lore/scilore-core"><b>scilore-core</b><span>Python library, CLI and local HTTP API</span></a>
-    <a class="repo" href="https://github.com/sci-lore/scilore-mcp"><b>scilore-mcp</b><span>MCP server for Claude and other assistants</span></a>
-    <a class="repo" href="https://github.com/sci-lore/scilore-web"><b>scilore-web</b><span>Static web UI, no build step</span></a>
+    <div class="repo"><a href="https://github.com/sci-lore/scilore-core"><b>scilore-core</b></a><span>Python library, CLI and local HTTP API</span>
+      <a class="pkg" href="https://pypi.org/project/scilore/">pip install scilore</a></div>
+    <div class="repo"><a href="https://github.com/sci-lore/scilore-mcp"><b>scilore-mcp</b></a><span>MCP server for Claude and other assistants</span>
+      <a class="pkg" href="https://pypi.org/project/scilore-mcp/">pip install scilore-mcp</a></div>
+    <div class="repo"><a href="https://github.com/sci-lore/scilore-web"><b>scilore-web</b></a><span>Static web UI, no build step</span>
+      <a class="pkg" href="https://github.com/sci-lore/scilore-web">git clone</a></div>
   </section>
 
   <footer>
